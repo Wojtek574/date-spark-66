@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { CTA, Brand, ExperienceProvider, useVariant } from './experience';
 import { site, PROFILE_IMAGE_URL, CTA_PLACEMENT_VARIANTS } from '@/config/site';
 import { track } from '@/lib/landing-analytics';
+import { useSuggestedRotation } from '@/lib/suggested-rotation';
 import profil01 from '@/assets/suggested/profil-01.webp';
 import profil02 from '@/assets/suggested/profil-02.webp';
 import profil03 from '@/assets/suggested/profil-03.webp';
@@ -63,11 +64,15 @@ export function HiddenProfile() {
 const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20];
 
 export function SuggestedProfiles() {
+  const visible = useSuggestedRotation(SUGGESTED_PHOTOS.length);
   return <section className="suggested-section" aria-labelledby="suggested-title">
     <h2 id="suggested-title">Więcej profili czeka na Ciebie</h2>
     <p className="suggested-intro">Rejestracja jest szybka — po niej zobaczysz pełne zdjęcia i napiszesz pierwszą wiadomość.</p>
     <div className="suggested-grid">
-      {SUGGESTED_PHOTOS.map((photo, i) => <article key={photo} className="suggested-card">
+      {visible.map(i => {
+        const photo = SUGGESTED_PHOTOS[i];
+        if (!photo) return null;
+        return <article key={photo} className="suggested-card">
         <button type="button" className="suggested-avatar" aria-label="Odblokuj zdjęcie profilu" onClick={() => (document.querySelector(`[data-cta-source="grid-${i + 1}"]`) as HTMLButtonElement | null)?.click()}>
           <img className="suggested-avatar-photo" src={photo} alt="Rozmyte zdjęcie ukrytego profilu" loading="lazy" />
           <span className="suggested-unlock" aria-hidden="true"><LockKeyhole size={16} /> Odblokuj zdjęcie</span>
@@ -75,7 +80,8 @@ export function SuggestedProfiles() {
         <span className="profile-status"><LockKeyhole size={12} /> Profil ukryty</span>
         <CTA source={`grid-${i + 1}`} label="Napisz wiadomość" />
         <CTA source={`grid-${i + 1}-view`} label="Sprawdź profil" secondary />
-      </article>)}
+      </article>;
+      })}
     </div>
     <div className="suggested-more">
       <p>Chcesz zobaczyć zdjęcia bez rozmycia? Załóż darmowe konto — to zajmuje chwilę.</p>

@@ -1,0 +1,46 @@
+import { act, cleanup, renderHook } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { chooseSuggestedSet, useSuggestedRotation } from '@/lib/suggested-rotation';
+
+afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
+
+describe('Suggested profile rotation', () => {
+  it('shows ten distinct photos out of twenty', () => {
+    const selected = chooseSuggestedSet(20);
+    expect(selected).toHaveLength(10);
+    expect(new Set(selected).size).toBe(10);
+    expect(selected.every(index => index >= 0 && index < 20)).toBe(true);
+  });
+
+  it('changes to the other ten photos at 30 seconds, not before', () => {
+    vi.useFakeTimers();
+    const { result } = renderHook(() => useSuggestedRotation(20));
+    const first = [...result.current];
+    act(() => { vi.advanceTimersByTime(29_999); });
+    expect(result.current).toEqual(first);
+    act(() => { vi.advanceTimersByTime(1); });
+    expect(result.current).toHaveLength(10);
+    expect(result.current.every(index => !first.includes(index))).toBe(true);
+    const second = [...result.current];
+    act(() => { vi.advanceTimersByTime(30_000); });
+    expect(result.current.every(index => !second.includes(index))).toBe(true);
+  });
+
+  it('draws a fresh set on every new mount or refresh', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+    const first = renderHook(() => useSuggestedRotation(20));
+    const firstSet = [...first.result.current];
+    first.unmount();
+    random.mockReturnValue(0.999);
+    const second = renderHook(() => useSuggestedRotation(20));
+    expect(second.result.current).not.toEqual(firstSet);
+  });
+
+  it('clears the rotation timer when leaving the page', () => {
+    vi.useFakeTimers();
+    const { unmount } = renderHook(() => useSuggestedRotation(20));
+    expect(vi.getTimerCount()).toBe(1);
+    unmount();
+    expect(vi.getTimerCount()).toBe(0);
+  });
+});
