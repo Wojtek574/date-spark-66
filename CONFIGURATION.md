@@ -15,7 +15,7 @@
 4. Potwierdź u partnera funkcje, ceny i zasady; obecna treść nie obiecuje bezpłatności, dopasowania ani odpowiedzi.
 5. Podłącz narzędzie analityczne: załaduj je dopiero po zgodzie i nasłuchuj `miedzy-nami:analytics`. `ANALYTICS_CONFIG` samo niczego nie uruchamia. Nie przesyłaj automatycznie pełnego URL, referrera, wieku ani danych osobowych. Sprawdź ustawienia prywatności wybranego narzędzia.
 6. Faktyczne rejestracje wymagają osobnej integracji/raportów partnera; `affiliate_outbound_click` mierzy jedynie przejście. Nie ma API, bazy ani aktywnej integracji GA4.
-7. Zdjęcia kart proponowanych to `src/assets/suggested/profil-01.webp` … `profil-10.webp`. Podmień plik o tej samej nazwie (portret 300×400, WebP, mocne rozmycie) albo zaktualizuj importy w `src/components/dating/landing.tsx`. Karty nie mają imion, wieku ani lokalizacji i nie należy ich tak podpisywać.
+7. Zdjęcia kart proponowanych to `src/assets/suggested/profil-01.webp` … `profil-20.webp`. Podmień plik o tej samej nazwie (portret 300×400, WebP, mocne rozmycie) albo zaktualizuj importy w `src/components/dating/landing.tsx`. Nowe zdjęcia mają rozmycie zapisane w samych plikach. Karty nie mają imion, wieku ani lokalizacji i nie należy ich tak podpisywać.
 
 ## Raportowanie
 W narzędziu porównuj odsłony, kliknięcia CTA i przejścia w podziale na `source`, `utm_medium`, `utm_campaign`, `device`, `variant_id`. CTR = `hero_cta_click` / `page_view` × 100%. Porównania prowadź na poziomie wizyt; adapter aktualnie emituje tylko zdarzenia, nie przechowuje raportów. Źródło pochodzi z oczyszczonych parametrów UTM; bez UTM ma wartość `unknown`.

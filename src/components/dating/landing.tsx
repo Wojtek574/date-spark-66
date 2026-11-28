@@ -15,6 +15,16 @@ import profil07 from '@/assets/suggested/profil-07.webp';
 import profil08 from '@/assets/suggested/profil-08.webp';
 import profil09 from '@/assets/suggested/profil-09.webp';
 import profil10 from '@/assets/suggested/profil-10.webp';
+import profil11 from '@/assets/suggested/profil-11.webp';
+import profil12 from '@/assets/suggested/profil-12.webp';
+import profil13 from '@/assets/suggested/profil-13.webp';
+import profil14 from '@/assets/suggested/profil-14.webp';
+import profil15 from '@/assets/suggested/profil-15.webp';
+import profil16 from '@/assets/suggested/profil-16.webp';
+import profil17 from '@/assets/suggested/profil-17.webp';
+import profil18 from '@/assets/suggested/profil-18.webp';
+import profil19 from '@/assets/suggested/profil-19.webp';
+import profil20 from '@/assets/suggested/profil-20.webp';
 
 export function HiddenProfile() {
   const variant = useVariant();
@@ -50,7 +60,7 @@ export function HiddenProfile() {
     </div>
   </article>;
 }
-const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10];
+const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20];
 
 export function SuggestedProfiles() {
   return <section className="suggested-section" aria-labelledby="suggested-title">
