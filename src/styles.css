@@ -129,7 +129,7 @@
 .suggested-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .suggested-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 20px 14px 16px; text-align: center; display: flex; flex-direction: column; align-items: center; box-shadow: var(--profile-shadow); }
 .suggested-avatar { width: 72px; height: 72px; border-radius: 50%; background: var(--secondary); border: 3px solid var(--card); position: relative; margin-bottom: 10px; }
-.suggested-avatar-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: blur(2px); }
+.suggested-avatar-photo { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; filter: blur(1px); }
 .suggested-avatar .avatar-lock-badge { right: -3px; bottom: -3px; }
 .suggested-card .private-fields { margin: 12px 0 14px; width: 100%; }
 .suggested-card .private-fields i { width: 70%; }
