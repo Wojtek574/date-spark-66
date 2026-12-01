@@ -1,4 +1,5 @@
 # Plan realizacji
+- [x] Dodanie kolejnych 10 nowych zdjęć do puli 30 proponowanych zdjęć, z zachowaniem losowania zestawów po 10 co 30 sekund.
 - [x] Losowanie 10 proponowanych zdjęć na każde wejście i odświeżenie oraz zmiana zestawu co 30 sekund na obu stronach.
 - [x] Dodanie kolejnych dziesięciu przesłanych zdjęć do proponowanych profili na obu stronach, z trwałym rozmyciem i zachowaniem istniejących przycisków.
 - [x] Osobna strona `/profil` z jednym ukrytym profilem i odnośnikiem w nagłówku oraz stopce strony głównej.

@@ -26,6 +26,16 @@ import profil17 from '@/assets/suggested/profil-17.webp';
 import profil18 from '@/assets/suggested/profil-18.webp';
 import profil19 from '@/assets/suggested/profil-19.webp';
 import profil20 from '@/assets/suggested/profil-20.webp';
+import profil21 from '@/assets/suggested/profil-21.webp';
+import profil22 from '@/assets/suggested/profil-22.webp';
+import profil23 from '@/assets/suggested/profil-23.webp';
+import profil24 from '@/assets/suggested/profil-24.webp';
+import profil25 from '@/assets/suggested/profil-25.webp';
+import profil26 from '@/assets/suggested/profil-26.webp';
+import profil27 from '@/assets/suggested/profil-27.webp';
+import profil28 from '@/assets/suggested/profil-28.webp';
+import profil29 from '@/assets/suggested/profil-29.webp';
+import profil30 from '@/assets/suggested/profil-30.webp';
 
 export function HiddenProfile() {
   const variant = useVariant();
@@ -61,7 +71,7 @@ export function HiddenProfile() {
     </div>
   </article>;
 }
-const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20];
+const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20, profil21, profil22, profil23, profil24, profil25, profil26, profil27, profil28, profil29, profil30];
 
 export function SuggestedProfiles() {
   const visible = useSuggestedRotation(SUGGESTED_PHOTOS.length);

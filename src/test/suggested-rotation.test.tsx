@@ -5,6 +5,11 @@ import { chooseSuggestedSet, useSuggestedRotation } from '@/lib/suggested-rotati
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.restoreAllMocks(); });
 
 describe('Suggested profile rotation', () => {
+  it('includes the ten newly added photos in the pool of thirty', () => {
+    const selected = chooseSuggestedSet(30, Array.from({ length: 20 }, (_, i) => i));
+    expect([...selected].sort((a, b) => a - b)).toEqual([20, 21, 22, 23, 24, 25, 26, 27, 28, 29]);
+  });
+
   it('shows ten distinct photos out of twenty', () => {
     const selected = chooseSuggestedSet(20);
     expect(selected).toHaveLength(10);
