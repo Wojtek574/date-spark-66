@@ -4,6 +4,12 @@ import profileAsset from '@/assets/hidden-profile.png.asset.json';
 export const PROFILE_IMAGE_URL = new URL(profileAsset.url, 'https://date-spark-66.lovable.app').href;
 export const AFFILIATE_URL = 'https://analise.click/a/5y2vS0pojS41PZ'; // Link partnera.
 export const CANONICAL_URL = ''; // WYMAGANE: docelowa domena HTTPS.
+export const matureCampaign = {
+  name: 'Dojrzałe randkowanie',
+  intro: 'Nowy rozdział zaczyna się od rozmowy.',
+  description: 'Na nowe znajomości nie jest za późno. Zrób pierwszy krok w swoim tempie i sprawdź możliwości serwisu randkowego.',
+  ageGroups: ['18–39', '40–49', '50–59', '60+'],
+};
 export const site = {
   name: 'blink-match',
   copy: {

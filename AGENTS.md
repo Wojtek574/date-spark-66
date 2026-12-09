@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture
+- Keep campaign pages as separate leaf routes with scoped CSS tokens and reuse the existing experience, validated CTAs and suggested rotation; campaign styling must not alter the original landing.
 - Resolve shared profile media from its asset pointer against the verified Lovable asset-serving origin, not the visitor's domain, because custom-domain hosts may not proxy asset paths.
 - Keep suggested-profile card photos as bundled local WebP assets under `src/assets/suggested` (not asset-pointer URLs) so they load from the app origin on the custom domain and stay small enough for slow connections.
 - Keep suggested-photo selection in the shared browser rotation hook, randomize after hydration, and retain photo-index CTA sources across rotations so SSR stays stable and clicks identify the same photo.

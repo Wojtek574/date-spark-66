@@ -22,4 +22,9 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/profil");
   });
+
+  it("matches the requested /Dojrzale-randkowanie campaign path", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/Dojrzale-randkowanie").at(-1)?.routeId).toBe("/Dojrzale-randkowanie");
+  });
 });

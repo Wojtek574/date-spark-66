@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DojrzaleRandkowanieRouteImport } from './routes/Dojrzale-randkowanie'
 import { Route as ProfilRouteImport } from './routes/profil'
 import { Route as RaportowanieRouteImport } from './routes/raportowanie'
 import { Route as StatystykiRouteImport } from './routes/statystyki'
@@ -19,6 +20,11 @@ import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DojrzaleRandkowanieRoute = DojrzaleRandkowanieRouteImport.update({
+  id: '/Dojrzale-randkowanie',
+  path: '/Dojrzale-randkowanie',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProfilRoute = ProfilRouteImport.update({
@@ -49,6 +55,7 @@ const ApiPublicEventsRoute = ApiPublicEventsRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/Dojrzale-randkowanie': typeof DojrzaleRandkowanieRoute
   '/profil': typeof ProfilRoute
   '/raportowanie': typeof RaportowanieRoute
   '/statystyki': typeof StatystykiRoute
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/Dojrzale-randkowanie': typeof DojrzaleRandkowanieRoute
   '/profil': typeof ProfilRoute
   '/raportowanie': typeof RaportowanieRoute
   '/statystyki': typeof StatystykiRoute
@@ -66,6 +74,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/Dojrzale-randkowanie': typeof DojrzaleRandkowanieRoute
   '/profil': typeof ProfilRoute
   '/raportowanie': typeof RaportowanieRoute
   '/statystyki': typeof StatystykiRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/Dojrzale-randkowanie'
     | '/profil'
     | '/raportowanie'
     | '/statystyki'
@@ -84,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/Dojrzale-randkowanie'
     | '/profil'
     | '/raportowanie'
     | '/statystyki'
@@ -92,6 +103,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/Dojrzale-randkowanie'
     | '/profil'
     | '/raportowanie'
     | '/statystyki'
@@ -101,6 +113,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DojrzaleRandkowanieRoute: typeof DojrzaleRandkowanieRoute
   ProfilRoute: typeof ProfilRoute
   RaportowanieRoute: typeof RaportowanieRoute
   StatystykiRoute: typeof StatystykiRoute
@@ -115,6 +128,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Dojrzale-randkowanie': {
+      id: '/Dojrzale-randkowanie'
+      path: '/Dojrzale-randkowanie'
+      fullPath: '/Dojrzale-randkowanie'
+      preLoaderRoute: typeof DojrzaleRandkowanieRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/profil': {
@@ -157,6 +177,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DojrzaleRandkowanieRoute: DojrzaleRandkowanieRoute,
   ProfilRoute: ProfilRoute,
   RaportowanieRoute: RaportowanieRoute,
   StatystykiRoute: StatystykiRoute,

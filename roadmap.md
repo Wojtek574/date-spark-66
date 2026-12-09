@@ -1,4 +1,6 @@
 # Plan realizacji
+- [x] Podmiana zdjęć 11–30 na mniej rozmyte i kontrola na obu istniejących stronach.
+- [x] Nowa strona `/Dojrzale-randkowanie` inspirowana wskazanym wzorem, ze wspólnymi proponowanymi profilami i przyciskami.
 - [x] Dodanie kolejnych 10 nowych zdjęć do puli 30 proponowanych zdjęć, z zachowaniem losowania zestawów po 10 co 30 sekund.
 - [x] Losowanie 10 proponowanych zdjęć na każde wejście i odświeżenie oraz zmiana zestawu co 30 sekund na obu stronach.
 - [x] Dodanie kolejnych dziesięciu przesłanych zdjęć do proponowanych profili na obu stronach, z trwałym rozmyciem i zachowaniem istniejących przycisków.
