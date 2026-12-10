@@ -36,6 +36,16 @@ import profil27 from '@/assets/suggested/profil-27.webp';
 import profil28 from '@/assets/suggested/profil-28.webp';
 import profil29 from '@/assets/suggested/profil-29.webp';
 import profil30 from '@/assets/suggested/profil-30.webp';
+import profil31 from '@/assets/suggested/profil-31.webp';
+import profil32 from '@/assets/suggested/profil-32.webp';
+import profil33 from '@/assets/suggested/profil-33.webp';
+import profil34 from '@/assets/suggested/profil-34.webp';
+import profil35 from '@/assets/suggested/profil-35.webp';
+import profil36 from '@/assets/suggested/profil-36.webp';
+import profil37 from '@/assets/suggested/profil-37.webp';
+import profil38 from '@/assets/suggested/profil-38.webp';
+import profil39 from '@/assets/suggested/profil-39.webp';
+import profil40 from '@/assets/suggested/profil-40.webp';
 
 export function HiddenProfile() {
   const variant = useVariant();
@@ -71,22 +81,22 @@ export function HiddenProfile() {
     </div>
   </article>;
 }
-const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20, profil21, profil22, profil23, profil24, profil25, profil26, profil27, profil28, profil29, profil30];
+const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20, profil21, profil22, profil23, profil24, profil25, profil26, profil27, profil28, profil29, profil30, profil31, profil32, profil33, profil34, profil35, profil36, profil37, profil38, profil39, profil40];
 
 export function SuggestedProfiles({ intro, closing }: { intro?: string; closing?: string } = {}) {
   const visible = useSuggestedRotation(SUGGESTED_PHOTOS.length);
   return <section className="suggested-section" aria-labelledby="suggested-title">
-    <h2 id="suggested-title">Więcej profili czeka na Ciebie</h2>
-    <p className="suggested-intro">{intro ?? 'Rejestracja jest szybka — po niej zobaczysz pełne zdjęcia i napiszesz pierwszą wiadomość.'}</p>
+    <h2 id="suggested-title">Proponowane profile</h2>
+    <p className="suggested-intro">{intro ?? 'Zainteresował Cię podgląd? Zrób pierwszy krok do rozmowy.'}</p>
     <div className="suggested-grid">
       {visible.map(i => {
         const photo = SUGGESTED_PHOTOS[i];
         if (!photo) return null;
         return <article key={photo} className="suggested-card">
-        <button type="button" className="suggested-avatar" aria-label="Odblokuj zdjęcie profilu" onClick={() => (document.querySelector(`[data-cta-source="grid-${i + 1}"]`) as HTMLButtonElement | null)?.click()}>
-          <img className="suggested-avatar-photo" src={photo} alt="Rozmyte zdjęcie ukrytego profilu" loading="lazy" />
-          <span className="suggested-unlock" aria-hidden="true"><LockKeyhole size={16} /> Odblokuj zdjęcie</span>
-        </button>
+        <Button type="button" variant="ghost" className="suggested-avatar" aria-label="Odblokuj zdjęcie profilu" onClick={event => event.currentTarget.closest('article')?.querySelector<HTMLButtonElement>(`[data-cta-source="grid-${i + 1}-view"]`)?.click()}>
+          <img className="suggested-avatar-photo" src={photo} alt="Rozmyte zdjęcie ukrytego profilu" loading="lazy" decoding="async" width={300} height={400} />
+          <span className="suggested-unlock" aria-hidden="true"><LockKeyhole size={14} /> Zobacz profil<ArrowUpRight size={14} /></span>
+        </Button>
         <span className="profile-status"><LockKeyhole size={12} /> Profil ukryty</span>
         <CTA source={`grid-${i + 1}`} label="Napisz wiadomość" />
         <CTA source={`grid-${i + 1}-view`} label="Sprawdź profil" secondary />
@@ -94,8 +104,9 @@ export function SuggestedProfiles({ intro, closing }: { intro?: string; closing?
       })}
     </div>
     <div className="suggested-more">
-      <p>{closing ?? 'Chcesz zobaczyć zdjęcia bez rozmycia? Załóż darmowe konto — to zajmuje chwilę.'}</p>
-      <CTA source="grid-bottom" label="Odblokuj wszystkie profile" />
+      <p>{closing ?? 'Twój kolejny krok do nowych znajomości.'}</p>
+      <CTA source="grid-bottom" label="Sprawdź dostępne profile" />
+      <small>{site.copy.destinationNote} · 18+</small>
     </div>
   </section>;
 }
