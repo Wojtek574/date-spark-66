@@ -238,6 +238,58 @@ footer { border-top: 1px solid var(--border); padding: 25px 0 85px; }
   background: var(--background); color: var(--foreground);
 }
 .mature-brand { display: inline-flex; align-items: center; gap: 9px; font-family: var(--font-display); font-weight: 800; font-size: 21px; line-height: 1.25; }
+.luv-page {
+  --background: oklch(.985 .006 8);
+  --foreground: oklch(.29 .018 340);
+  --primary: oklch(.49 .18 5);
+  --primary-hover: oklch(.43 .18 5);
+  --secondary: oklch(.957 .018 5);
+  --accent: oklch(.935 .032 5);
+  --border: oklch(.87 .025 5);
+  --muted-foreground: oklch(.46 .02 340);
+  --surface-warm: var(--secondary);
+  --luv-veil: oklch(.985 .006 8 / .9);
+  --cta-shadow: 0 4px 18px oklch(.49 .18 5 / .16);
+  --profile-shadow: 0 4px 16px oklch(.29 .018 340 / .07);
+  background: var(--background); color: var(--foreground);
+}
+.luv-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; border-bottom: 1px solid var(--border); }
+.luv-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: -2; }
+.luv-hero::before { content: ''; position: absolute; inset: 0; background: var(--luv-veil); z-index: -1; }
+.luv-hero-content { max-width: 590px; margin: auto; padding: 28px 24px 30px; }
+.luv-eyebrow, .luv-section-label { display: inline-flex; align-items: center; gap: 7px; font-size: 10px; font-weight: 700; color: var(--primary); }
+.luv-avatar { position: relative; width: 112px; aspect-ratio: 1; margin: 16px auto; }
+.luv-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; border-radius: 50%; border: 5px solid var(--card); box-shadow: var(--profile-shadow); }
+.luv-avatar > span { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--card); background: var(--primary); color: var(--primary-foreground); }
+.luv-hero h1 { font-size: 36px; line-height: 1.2; font-weight: 800; margin-bottom: 10px; }
+.luv-hero h2 { font-size: 18px; line-height: 1.45; font-weight: 600; margin-bottom: 14px; }
+.luv-hero p { font-size: 13px; color: var(--muted-foreground); max-width: 430px; margin: 0 auto 18px; }
+.luv-hero .main-cta { width: 100%; max-width: 360px; margin-bottom: 6px; }
+.luv-hero .secondary-cta { display: flex; margin: auto; }
+.luv-hero small { display: flex; justify-content: center; align-items: center; gap: 5px; font-size: 10px; color: var(--muted-foreground); margin-top: 8px; }
+.luv-main { width: min(1100px, calc(100% - 40px)); margin: auto; }
+.luv-age { max-width: 540px; margin: auto; padding: 30px 20px; text-align: center; scroll-margin-top: 90px; }
+.luv-age h2 { font-size: 28px; font-weight: 800; margin: 8px 0; }
+.luv-age > p { font-size: 13px; color: var(--muted-foreground); }
+.luv-age .age-feedback { min-height: 36px; font-size: 12px; margin: 12px 0 6px; }
+.luv-age > .main-cta { max-width: 420px; }
+.luv-page .suggested-section { margin-top: 0; padding-top: 28px; border-top: 1px solid var(--border); }
+.luv-page .suggested-more { border: 0; border-radius: 0; box-shadow: none; background: var(--secondary); }
+.luv-conversation { padding: 24px 20px 42px; text-align: center; }
+.luv-conversation > svg { color: var(--primary); margin: 0 auto 12px; }
+.luv-conversation h2 { font-size: 24px; font-weight: 700; line-height: 1.4; }
+.luv-conversation p { font-size: 13px; color: var(--muted-foreground); }
+.luv-conversation small { display: block; margin-top: 12px; font-size: 10px; color: var(--muted-foreground); }
+@media (max-width: 767px) {
+  .luv-main { width: calc(100% - 28px); }
+  .luv-hero-content { padding: 22px 20px 24px; }
+  .luv-hero h1 { font-size: 30px; }
+  .luv-hero h2 { font-size: 16px; }
+  .luv-avatar { width: 96px; margin: 12px auto; }
+  .luv-age { padding: 26px 6px; }
+  .luv-age h2 { font-size: 24px; }
+  .luv-conversation { padding-inline: 4px; }
+}
 .mature-brand svg { flex: none; color: var(--primary); }
 .mature-hero { position: relative; isolation: isolate; overflow: hidden; text-align: center; color: var(--primary-foreground); }
 .mature-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; z-index: -2; }

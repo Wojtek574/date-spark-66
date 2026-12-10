@@ -14,6 +14,7 @@ import { Route as DojrzaleRandkowanieRouteImport } from './routes/Dojrzale-randk
 import { Route as ProfilRouteImport } from './routes/profil'
 import { Route as RaportowanieRouteImport } from './routes/raportowanie'
 import { Route as StatystykiRouteImport } from './routes/statystyki'
+import { Route as LuvVerProfilRouteImport } from './routes/Luv-ver.profil'
 import { Route as InformacjeDocumentRouteImport } from './routes/informacje.$document'
 import { Route as ApiPublicEventsRouteImport } from './routes/api/public/events'
 
@@ -42,6 +43,11 @@ const StatystykiRoute = StatystykiRouteImport.update({
   path: '/statystyki',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LuvVerProfilRoute = LuvVerProfilRouteImport.update({
+  id: '/Luv-ver/profil',
+  path: '/Luv-ver/profil',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InformacjeDocumentRoute = InformacjeDocumentRouteImport.update({
   id: '/informacje/$document',
   path: '/informacje/$document',
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/profil': typeof ProfilRoute
   '/raportowanie': typeof RaportowanieRoute
   '/statystyki': typeof StatystykiRoute
+  '/Luv-ver/profil': typeof LuvVerProfilRoute
   '/informacje/$document': typeof InformacjeDocumentRoute
   '/api/public/events': typeof ApiPublicEventsRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/profil': typeof ProfilRoute
   '/raportowanie': typeof RaportowanieRoute
   '/statystyki': typeof StatystykiRoute
+  '/Luv-ver/profil': typeof LuvVerProfilRoute
   '/informacje/$document': typeof InformacjeDocumentRoute
   '/api/public/events': typeof ApiPublicEventsRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/profil': typeof ProfilRoute
   '/raportowanie': typeof RaportowanieRoute
   '/statystyki': typeof StatystykiRoute
+  '/Luv-ver/profil': typeof LuvVerProfilRoute
   '/informacje/$document': typeof InformacjeDocumentRoute
   '/api/public/events': typeof ApiPublicEventsRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/raportowanie'
     | '/statystyki'
+    | '/Luv-ver/profil'
     | '/informacje/$document'
     | '/api/public/events'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/raportowanie'
     | '/statystyki'
+    | '/Luv-ver/profil'
     | '/informacje/$document'
     | '/api/public/events'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/profil'
     | '/raportowanie'
     | '/statystyki'
+    | '/Luv-ver/profil'
     | '/informacje/$document'
     | '/api/public/events'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   ProfilRoute: typeof ProfilRoute
   RaportowanieRoute: typeof RaportowanieRoute
   StatystykiRoute: typeof StatystykiRoute
+  LuvVerProfilRoute: typeof LuvVerProfilRoute
   InformacjeDocumentRoute: typeof InformacjeDocumentRoute
   ApiPublicEventsRoute: typeof ApiPublicEventsRoute
 }
@@ -158,6 +171,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof StatystykiRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/Luv-ver/profil': {
+      id: '/Luv-ver/profil'
+      path: '/Luv-ver/profil'
+      fullPath: '/Luv-ver/profil'
+      preLoaderRoute: typeof LuvVerProfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/informacje/$document': {
       id: '/informacje/$document'
       path: '/informacje/$document'
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfilRoute: ProfilRoute,
   RaportowanieRoute: RaportowanieRoute,
   StatystykiRoute: StatystykiRoute,
+  LuvVerProfilRoute: LuvVerProfilRoute,
   InformacjeDocumentRoute: InformacjeDocumentRoute,
   ApiPublicEventsRoute: ApiPublicEventsRoute,
 }

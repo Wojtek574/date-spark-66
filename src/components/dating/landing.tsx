@@ -73,11 +73,11 @@ export function HiddenProfile() {
 }
 const SUGGESTED_PHOTOS = [profil01, profil02, profil03, profil04, profil05, profil06, profil07, profil08, profil09, profil10, profil11, profil12, profil13, profil14, profil15, profil16, profil17, profil18, profil19, profil20, profil21, profil22, profil23, profil24, profil25, profil26, profil27, profil28, profil29, profil30];
 
-export function SuggestedProfiles() {
+export function SuggestedProfiles({ intro, closing }: { intro?: string; closing?: string } = {}) {
   const visible = useSuggestedRotation(SUGGESTED_PHOTOS.length);
   return <section className="suggested-section" aria-labelledby="suggested-title">
     <h2 id="suggested-title">Więcej profili czeka na Ciebie</h2>
-    <p className="suggested-intro">Rejestracja jest szybka — po niej zobaczysz pełne zdjęcia i napiszesz pierwszą wiadomość.</p>
+    <p className="suggested-intro">{intro ?? 'Rejestracja jest szybka — po niej zobaczysz pełne zdjęcia i napiszesz pierwszą wiadomość.'}</p>
     <div className="suggested-grid">
       {visible.map(i => {
         const photo = SUGGESTED_PHOTOS[i];
@@ -94,7 +94,7 @@ export function SuggestedProfiles() {
       })}
     </div>
     <div className="suggested-more">
-      <p>Chcesz zobaczyć zdjęcia bez rozmycia? Załóż darmowe konto — to zajmuje chwilę.</p>
+      <p>{closing ?? 'Chcesz zobaczyć zdjęcia bez rozmycia? Załóż darmowe konto — to zajmuje chwilę.'}</p>
       <CTA source="grid-bottom" label="Odblokuj wszystkie profile" />
     </div>
   </section>;
@@ -108,7 +108,7 @@ export function ProfilePageLabel() {
   return <div className="profile-page-label"><span>PODGLĄD PROFILU</span><span><LockKeyhole size={12} /> Dostęp prywatny</span></div>;
 }
 
-export function SiteFooter() { return <footer><div className="container"><div className="footer-top"><Brand /><span>Nowe znajomości zaczynają się od Ciebie.</span><span className="adult-badge">18+</span></div><div className="footer-links"><Link to="/profil">Profil</Link><Link to="/Dojrzale-randkowanie">Dojrzałe randkowanie</Link>{Object.entries(site.documents).map(([key, doc]) => <Link key={key} to="/informacje/$document" params={{ document: key }}>{doc.title}<ArrowUpRight size={12} /></Link>)}<Link to="/raportowanie">Konfiguracja i pomiar</Link></div><div className="footer-bottom"><span>© 2026 {site.name}.</span></div></div></footer>; }
+export function SiteFooter() { return <footer><div className="container"><div className="footer-top"><Brand /><span>Nowe znajomości zaczynają się od Ciebie.</span><span className="adult-badge">18+</span></div><div className="footer-links"><Link to="/profil">Profil</Link><Link to="/Dojrzale-randkowanie">Dojrzałe randkowanie</Link><Link to="/Luv-ver/profil">Prywatny podgląd</Link>{Object.entries(site.documents).map(([key, doc]) => <Link key={key} to="/informacje/$document" params={{ document: key }}>{doc.title}<ArrowUpRight size={12} /></Link>)}<Link to="/raportowanie">Konfiguracja i pomiar</Link></div><div className="footer-bottom"><span>© 2026 {site.name}.</span></div></div></footer>; }
 
 
 export function HowItWorks() {

@@ -1,4 +1,5 @@
 # Plan realizacji
+- [x] Nowa strona `/Luv-ver/profil` inspirowana Luv-ver, z wyborem wieku, proponowanymi profilami i kontrolą przycisków na telefonie i komputerze.
 - [x] Podmiana zdjęć 11–30 na mniej rozmyte i kontrola na obu istniejących stronach.
 - [x] Nowa strona `/Dojrzale-randkowanie` inspirowana wskazanym wzorem, ze wspólnymi proponowanymi profilami i przyciskami.
 - [x] Dodanie kolejnych 10 nowych zdjęć do puli 30 proponowanych zdjęć, z zachowaniem losowania zestawów po 10 co 30 sekund.

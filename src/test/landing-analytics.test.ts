@@ -1,7 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import { affiliateIsConfigured, assignVariant, outbound, track } from '@/lib/landing-analytics';
+import { AFFILIATE_URL } from '@/config/site';
 
 describe('Privacy-safe affiliate landing', () => {
+  it('uses the requested affiliate destination for campaign actions', () => {
+    expect(AFFILIATE_URL).toBe('https://analise.click/a/5y2vS0pojS41PZ');
+    expect(affiliateIsConfigured(AFFILIATE_URL)).toBe(true);
+  });
   it('rejects missing or unsafe affiliate destinations', () => {
     expect(affiliateIsConfigured('')).toBe(false);
     expect(affiliateIsConfigured('javascript:alert(1)')).toBe(false);

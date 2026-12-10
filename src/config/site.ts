@@ -4,6 +4,15 @@ import profileAsset from '@/assets/hidden-profile.png.asset.json';
 export const PROFILE_IMAGE_URL = new URL(profileAsset.url, 'https://date-spark-66.lovable.app').href;
 export const AFFILIATE_URL = 'https://analise.click/a/5y2vS0pojS41PZ'; // Link partnera.
 export const CANONICAL_URL = ''; // WYMAGANE: docelowa domena HTTPS.
+export const luvCampaign = {
+  label: 'PRYWATNY PODGLĄD · 18+',
+  title: 'Profil ukryty',
+  intro: 'Każda znajomość zaczyna się od pierwszego kroku.',
+  description: 'Zajrzyj do serwisu randkowego i sprawdź dostępne profile oraz możliwości rozmowy. Ty decydujesz, kiedy przejść dalej.',
+  ageGroups: ['18–29', '30–44', '45+'],
+  suggestedIntro: 'Zobacz kolejne ukryte podglądy i sprawdź możliwości rozmowy w serwisie.',
+  suggestedClosing: 'Chcesz poznać więcej? Sprawdź dostępne profile w serwisie randkowym.',
+};
 export const matureCampaign = {
   name: 'Dojrzałe randkowanie',
   intro: 'Nowy rozdział zaczyna się od rozmowy.',
