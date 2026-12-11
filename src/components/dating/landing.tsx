@@ -106,7 +106,7 @@ export function SuggestedProfiles({ intro, closing }: { intro?: string; closing?
     <div className="suggested-more">
       <p>{closing ?? 'Twój kolejny krok do nowych znajomości.'}</p>
       <CTA source="grid-bottom" label="Sprawdź dostępne profile" />
-      <small>{site.copy.destinationNote} · 18+</small>
+      <small>{site.copy.destinationNote}</small>
     </div>
   </section>;
 }
