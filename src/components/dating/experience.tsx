@@ -8,7 +8,7 @@ import { assignVariant, outbound, track, startEngagement, setServedVariant, hold
 import { getServedVariant } from '@/lib/stats.functions';
 
 const Experience = createContext<{ variant: Variant; consent: boolean; openMissing: () => void }>({ variant: { experiment: 'none', index: 0, id: 'control' }, consent: false, openMissing: () => {} });
-export function Brand() { return <a href="/" className="brand" aria-label={`${site.name} — strona główna`}><Heart aria-hidden="true" /><span>{site.name}</span></a>; }
+export function Brand({ name }: { name?: string | undefined } = {}) { const label = name ?? site.name; return <a href="/" className="brand" aria-label={`${label} — strona główna`}><Heart aria-hidden="true" /><span>{label}</span></a>; }
 export function ExperienceProvider({ children }: { children: ReactNode }) {
   const [variant, setVariant] = useState<Variant>({ experiment: 'none', index: 0, id: 'control' });
   const [missing, setMissing] = useState(false);

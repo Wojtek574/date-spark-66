@@ -11,7 +11,7 @@ function LuvContent() {
   const variant = useVariant();
   const above = variant.experiment === 'ctaplace' && CTA_PLACEMENT_VARIANTS[variant.index]?.position === 'above';
   return <>
-    <SiteHeader />
+    <SiteHeader brandName={luvCampaign.brand} />
     <main>
       <section className="luv-hero" aria-labelledby="luv-title">
         <img className="luv-backdrop" src={PROFILE_IMAGE_URL} alt="" fetchPriority="high" />
@@ -51,7 +51,7 @@ function LuvContent() {
         </section>
       </div>
     </main>
-    <SiteFooter />
+    <SiteFooter brandName={luvCampaign.brand} />
   </>;
 }
 

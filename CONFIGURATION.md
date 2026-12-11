@@ -2,12 +2,13 @@
 
 ## Działa bez usług zewnętrznych
 - Landing 18+, ukryty podgląd z rozmytymi zdjęciami dostarczonymi przez właściciela; bez fikcyjnych profili, imion, wieku i treści demonstracyjnych.
-- Wspólne CTA prowadzące do linku partnera, opcjonalny wybór wieku, zamykany pasek mobilny.
+- Wspólne CTA prowadzące do linku partnera, opcjonalny wybór wieku (dwa kafelki: `18+` i `45+`), zamykany pasek mobilny.
 - Zgoda na pomiar i zdarzenia przeglądarkowe; bez skryptu GA4, cookies, localStorage ani danych profilowych.
 - Pojedynczy test A/B przypisany w pamięci bieżącej wizyty, domyślnie wyłączony.
 - Osobne strony informacji i raportowania; raport nie przedstawia żadnych wymyślonych wyników.
 - `/profil` — osobna strona jednego ukrytego profilu, z odnośnikiem w nagłówku i stopce strony głównej; ten sam ukryty podgląd, bez sekcji proponowanych profili.
 - `/Dojrzale-randkowanie` — osobna strona kampanii ze spokojną różową kolorystyką, wyborem wieku i tymi samymi losowanymi zdjęciami oraz przyciskami; odnośnik w stopce. Inspiracja: dojrzalerandkowanie.com, bez kopiowania profili, liczników i obietnic.
+- `/Luv-ver/profil` — osobna strona kampanii z logo „Luv-ver" w nagłówku, stopce i tytule karty, jasną kolorystyką, dwoma kafelkami wieku (`18+`, `45+`) i tymi samymi losowanymi zdjęciami; odnośnik w stopce. Inspiracja: luv-ver.com, bez kopiowania profili i obietnic.
 
 ## Wymaga właściciela
 1. `AFFILIATE_URL` jest ustawiony na `https://analise.click/a/5y2vS0pojS41PZ`. Potwierdź u partnera, że adres jest aktualny i że przejście jest poprawnie rozliczane.

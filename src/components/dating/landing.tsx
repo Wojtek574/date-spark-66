@@ -69,7 +69,7 @@ export function HiddenProfile() {
         <h2 id="age-title">{site.copy.ageTitle}</h2>
         <p className="age-intro">{site.copy.ageIntro}</p>
         <div className="age-options" role="group" aria-label="Opcjonalny przedział wiekowy">
-          {['18–29', '30–44', '45+'].map(group => <Button key={group} variant="outline" aria-label={`${group} lat`} aria-pressed={age === group} className={age === group ? 'age-option selected' : 'age-option'} onClick={() => { setAge(group); track('age_group_selected', { age_group: group }); }}>
+          {site.ageGroups.map(group => <Button key={group} variant="outline" aria-label={`${group} lat`} aria-pressed={age === group} className={age === group ? 'age-option selected' : 'age-option'} onClick={() => { setAge(group); track('age_group_selected', { age_group: group }); }}>
             <Check className="age-check" size={16} aria-hidden="true" />
             <span className="age-number">{group}</span><span className="age-unit">lat</span>
           </Button>)}
@@ -111,15 +111,15 @@ export function SuggestedProfiles({ intro, closing }: { intro?: string; closing?
   </section>;
 }
 
-export function SiteHeader() {
-  return <header className="site-header"><div className="container header-inner"><Brand /><div className="header-right"><Link to="/profil" className="header-profile-link">Profil</Link><span className="adult-badge">18+</span><CTA source="header" label="Załóż konto" /></div></div></header>;
+export function SiteHeader({ brandName }: { brandName?: string } = {}) {
+  return <header className="site-header"><div className="container header-inner"><Brand name={brandName} /><div className="header-right"><Link to="/profil" className="header-profile-link">Profil</Link><span className="adult-badge">18+</span><CTA source="header" label="Załóż konto" /></div></div></header>;
 }
 
 export function ProfilePageLabel() {
   return <div className="profile-page-label"><span>PODGLĄD PROFILU</span><span><LockKeyhole size={12} /> Dostęp prywatny</span></div>;
 }
 
-export function SiteFooter() { return <footer><div className="container"><div className="footer-top"><Brand /><span>Nowe znajomości zaczynają się od Ciebie.</span><span className="adult-badge">18+</span></div><div className="footer-links"><Link to="/profil">Profil</Link><Link to="/Dojrzale-randkowanie">Dojrzałe randkowanie</Link><Link to="/Luv-ver/profil">Prywatny podgląd</Link>{Object.entries(site.documents).map(([key, doc]) => <Link key={key} to="/informacje/$document" params={{ document: key }}>{doc.title}<ArrowUpRight size={12} /></Link>)}<Link to="/raportowanie">Konfiguracja i pomiar</Link></div><div className="footer-bottom"><span>© 2026 {site.name}.</span></div></div></footer>; }
+export function SiteFooter({ brandName }: { brandName?: string } = {}) { return <footer><div className="container"><div className="footer-top"><Brand name={brandName} /><span>Nowe znajomości zaczynają się od Ciebie.</span><span className="adult-badge">18+</span></div><div className="footer-links"><Link to="/profil">Profil</Link><Link to="/Dojrzale-randkowanie">Dojrzałe randkowanie</Link><Link to="/Luv-ver/profil">Prywatny podgląd</Link>{Object.entries(site.documents).map(([key, doc]) => <Link key={key} to="/informacje/$document" params={{ document: key }}>{doc.title}<ArrowUpRight size={12} /></Link>)}<Link to="/raportowanie">Konfiguracja i pomiar</Link></div><div className="footer-bottom"><span>© 2026 {brandName ?? site.name}.</span></div></div></footer>; }
 
 
 export function HowItWorks() {

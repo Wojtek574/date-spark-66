@@ -9,7 +9,8 @@ export const luvCampaign = {
   title: 'Profil ukryty',
   intro: 'Każda znajomość zaczyna się od pierwszego kroku.',
   description: 'Zajrzyj do serwisu randkowego i sprawdź dostępne profile oraz możliwości rozmowy. Ty decydujesz, kiedy przejść dalej.',
-  ageGroups: ['18–29', '30–44', '45+'],
+  brand: 'Luv-ver',
+  ageGroups: ['18+', '45+'],
   suggestedIntro: 'Zobacz kolejne ukryte podglądy i sprawdź możliwości rozmowy w serwisie.',
   suggestedClosing: 'Chcesz poznać więcej? Sprawdź dostępne profile w serwisie randkowym.',
 };
@@ -21,6 +22,7 @@ export const matureCampaign = {
 };
 export const site = {
   name: 'blink-match',
+  ageGroups: ['18+', '45+'],
   copy: {
     profileIntro: 'Przejdź do serwisu, aby sprawdzić dostępne profile i możliwości rozmowy.',
     destinationNote: 'Przejście do serwisu zewnętrznego · tylko 18+',
