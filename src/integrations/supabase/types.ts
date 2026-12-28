@@ -17,19 +17,20 @@ export type Database = {
       experiment_decisions: {
         Row: {
           decided_at: string
-          evidence: Json
+          evidence: NonNullable<Json>
           experiment: string
           variant_id: string
         }
+        ComputedFields: never
         Insert: {
           decided_at?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           experiment: string
           variant_id: string
         }
         Update: {
           decided_at?: string
-          evidence?: Json
+          evidence?: NonNullable<Json>
           experiment?: string
           variant_id?: string
         }
@@ -46,6 +47,7 @@ export type Database = {
           variant_id: string
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device?: string
@@ -85,6 +87,7 @@ export type Database = {
           variant_id: string
           visit_id: string
         }
+        ComputedFields: never
         Insert: {
           active_ms?: number
           browser: string
